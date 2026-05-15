@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Act of Seeing — A Semiotic Exploration</title>
+  <meta name="description" content="A semiotic exploration of the eye as a symbol in modern visual culture: awareness, blindness, surveillance, focus, imagination." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Grain / noise overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Custom cursor target (surveillance section) -->
+  <div class="cursor-target" aria-hidden="true">
+    <div class="cursor-ring"></div>
+    <div class="cursor-cross">
+      <span></span><span></span>
+    </div>
+    <div class="cursor-label">REC · TRACKING</div>
+  </div>
+
+  <!-- SVG sprite: custom minimalist eye symbol set -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- 01 Awareness: clear open eye -->
+      <symbol id="eye-awareness" viewBox="0 0 200 100">
+        <path d="M2 50 Q100 -10 198 50 Q100 110 2 50 Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="100" cy="50" r="22" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="100" cy="50" r="6" fill="currentColor"/>
+      </symbol>
+
+      <!-- 02 Blindness: struck-through eye -->
+      <symbol id="eye-blindness" viewBox="0 0 200 100">
+        <path d="M2 50 Q100 -10 198 50 Q100 110 2 50 Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="100" cy="50" r="22" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <line x1="2" y1="50" x2="198" y2="50" stroke="currentColor" stroke-width="6"/>
+      </symbol>
+
+      <!-- 03 Surveillance: eye with crosshair -->
+      <symbol id="eye-surveillance" viewBox="0 0 200 100">
+        <path d="M2 50 Q100 -10 198 50 Q100 110 2 50 Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="100" cy="50" r="22" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="100" cy="50" r="3" fill="currentColor"/>
+        <line x1="100" y1="14" x2="100" y2="34" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="100" y1="66" x2="100" y2="86" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="60" y1="50" x2="78" y2="50" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="122" y1="50" x2="140" y2="50" stroke="currentColor" stroke-width="1.5"/>
+      </symbol>
+
+      <!-- 04 Focus: concentric eye -->
+      <symbol id="eye-focus" viewBox="0 0 200 100">
+        <path d="M2 50 Q100 -10 198 50 Q100 110 2 50 Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="100" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+        <circle cx="100" cy="50" r="22" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="100" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="100" cy="50" r="4" fill="currentColor"/>
+      </symbol>
+
+      <!-- 05 Imagination: radiant eye -->
+      <symbol id="eye-imagination" viewBox="0 0 200 100">
+        <path d="M2 50 Q100 -10 198 50 Q100 110 2 50 Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="100" cy="50" r="22" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="100" cy="50" r="6" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="1.2">
+          <line x1="100" y1="6" x2="100" y2="-2"/>
+          <line x1="138" y1="14" x2="146" y2="6"/>
+          <line x1="160" y1="34" x2="172" y2="28"/>
+          <line x1="62" y1="14" x2="54" y2="6"/>
+          <line x1="40" y1="34" x2="28" y2="28"/>
+          <line x1="100" y1="94" x2="100" y2="102"/>
+          <line x1="138" y1="86" x2="146" y2="94"/>
+          <line x1="62" y1="86" x2="54" y2="94"/>
+        </g>
+      </symbol>
+
+      <!-- Hero composite eye (large) -->
+      <symbol id="eye-hero" viewBox="0 0 400 200">
+        <path class="eye-lid" d="M4 100 Q200 -20 396 100 Q200 220 4 100 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle class="eye-iris" cx="200" cy="100" r="46" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle class="eye-iris-inner" cx="200" cy="100" r="30" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle class="eye-pupil" cx="200" cy="100" r="12" fill="currentColor"/>
+        <circle class="eye-glint" cx="208" cy="92" r="3" fill="#fff"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- TOP NAV / MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-left">
+      <span class="mono">№ 01 / V. I — 2026</span>
+    </div>
+    <nav class="masthead-nav mono" aria-label="Sections">
+      <a href="#awareness">01 Awareness</a>
+      <a href="#blindness">02 Blindness</a>
+      <a href="#surveillance">03 Surveillance</a>
+      <a href="#focus">04 Focus</a>
+      <a href="#imagination">05 Imagination</a>
+    </nav>
+    <div class="masthead-right mono">
+      <span class="status-dot"></span>
+      <span>ARCHIVE / SEMIOTICS</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div class="hero-meta mono top-left">
+        <div>FILE</div>
+        <div>SEEING.001</div>
+      </div>
+      <div class="hero-meta mono top-right">
+        <div>FIELD</div>
+        <div>COMM. DESIGN</div>
+      </div>
+      <div class="hero-meta mono bot-left">
+        <div>METHOD</div>
+        <div>SEMIOTIC ANALYSIS</div>
+      </div>
+      <div class="hero-meta mono bot-right">
+        <div>SUBJECT</div>
+        <div>THE HUMAN EYE</div>
+      </div>
+
+      <div class="hero-eye">
+        <img class="hero-eye-img eye-img" src="images/eye-awareness.svg" alt="The act of seeing — eye symbol" />
+        <div class="hero-eye-rings" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line">THE</span>
+        <span class="line">ACT&nbsp;OF</span>
+        <span class="line outlined">SEEING</span>
+      </h1>
+
+      <p class="hero-sub">
+        A semiotic exploration of perception,<br>
+        surveillance, awareness, and imagination.
+      </p>
+    </div>
+
+    <div class="scroll-indicator mono" aria-hidden="true">
+      <span>SCROLL</span>
+      <span class="scroll-line"></span>
+      <span>BEGIN</span>
+    </div>
+  </section>
+
+  <!-- INDEX / TABLE OF CONTENTS -->
+  <section class="index-page">
+    <div class="index-head mono">
+      <span>INDEX</span>
+      <span>FIVE STUDIES ON THE EYE</span>
+      <span>2026</span>
+    </div>
+    <ol class="index-list">
+      <li>
+        <a href="#awareness">
+          <span class="idx-num mono">01</span>
+          <span class="idx-name">Awareness</span>
+          <span class="idx-tag mono">RECOGNITION</span>
+        </a>
+      </li>
+      <li>
+        <a href="#blindness">
+          <span class="idx-num mono">02</span>
+          <span class="idx-name">Blindness</span>
+          <span class="idx-tag mono">OMISSION</span>
+        </a>
+      </li>
+      <li>
+        <a href="#surveillance">
+          <span class="idx-num mono">03</span>
+          <span class="idx-name">Surveillance</span>
+          <span class="idx-tag mono">CONTROL</span>
+        </a>
+      </li>
+      <li>
+        <a href="#focus">
+          <span class="idx-num mono">04</span>
+          <span class="idx-name">Focus</span>
+          <span class="idx-tag mono">DIRECTION</span>
+        </a>
+      </li>
+      <li>
+        <a href="#imagination">
+          <span class="idx-num mono">05</span>
+          <span class="idx-name">Imagination</span>
+          <span class="idx-tag mono">PROJECTION</span>
+        </a>
+      </li>
+    </ol>
+  </section>
+
+  <!-- SECTION 01 — AWARENESS -->
+  <section class="theme theme--awareness" id="awareness" data-section="01">
+    <div class="theme-head mono">
+      <span>SECTION 01</span>
+      <span>AWARENESS</span>
+      <span>I.</span>
+    </div>
+
+    <div class="awareness-grid">
+      <div class="awareness-symbol">
+        <img class="awareness-eye eye-img" src="images/eye-awareness.svg" alt="Awareness eye symbol" />
+      </div>
+
+      <h2 class="theme-title">
+        TO SEE<br>
+        IS TO<br>
+        <em>RECOGNIZE.</em>
+      </h2>
+
+      <aside class="theme-caption">
+        <p class="mono caption-label">CAPTION 01.A</p>
+        <p>
+          Awareness is the first contract between the eye and the world.
+          It does not yet judge or interpret — it acknowledges. A surface,
+          a face, a signal. To see, in this sense, is to admit that
+          something exists in relation to us.
+        </p>
+      </aside>
+
+      <div class="theme-foot mono">
+        <span>FIG. 01</span>
+        <span>OPEN EYE — STATE: NEUTRAL</span>
+        <span>I / V</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02 — BLINDNESS -->
+  <section class="theme theme--blindness" id="blindness" data-section="02">
+    <div class="theme-head mono">
+      <span>SECTION 02</span>
+      <span>BLINDNESS</span>
+      <span>II.</span>
+    </div>
+
+    <div class="blindness-grid">
+      <h2 class="theme-title big">
+        <span class="strike">IGNORING</span><br>
+        IS ALSO A<br>
+        WAY OF<br>
+        <span class="strike2">SEEING.</span>
+      </h2>
+
+      <div class="bar bar-1"></div>
+      <div class="bar bar-2"></div>
+      <div class="bar bar-3"></div>
+
+      <div class="blind-symbol">
+        <img class="eye-img eye-img--invert" src="images/eye-blindness.svg" alt="Blindness eye symbol" />
+      </div>
+
+      <aside class="theme-caption blind-caption">
+        <p class="mono caption-label">CAPTION 02.B</p>
+        <p>
+          To look away is to choose. The eye is selective — what it
+          rejects becomes invisible, and invisibility becomes a politics.
+          Blindness is not the absence of sight; it is its discipline.
+        </p>
+      </aside>
+
+      <div class="redacted">
+        <span class="redacted-line"></span>
+        <span class="redacted-line"></span>
+        <span class="redacted-line"></span>
+        <span class="redacted-line short"></span>
+      </div>
+
+      <div class="theme-foot mono">
+        <span>FIG. 02</span>
+        <span>EYE STRUCK — STATE: OMITTED</span>
+        <span>II / V</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03 — SURVEILLANCE -->
+  <section class="theme theme--surveillance" id="surveillance" data-section="03">
+    <div class="surv-grid-overlay" aria-hidden="true"></div>
+    <div class="surv-corners" aria-hidden="true">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+    </div>
+
+    <div class="theme-head mono">
+      <span>SECTION 03</span>
+      <span>SURVEILLANCE</span>
+      <span class="rec">● REC III.</span>
+    </div>
+
+    <div class="surveillance-grid">
+      <div class="surv-camera-ui mono">
+        <div class="surv-row"><span>CAM 03</span><span class="live">LIVE</span></div>
+        <div class="surv-row"><span>ISO 800</span><span>f / 2.8</span></div>
+        <div class="surv-row"><span>LAT 37.5665</span><span>LON 126.9780</span></div>
+        <div class="surv-row"><span>SUBJECT</span><span id="cursor-coords">0000 · 0000</span></div>
+      </div>
+
+      <h2 class="theme-title light">
+        EVERY GAZE<br>
+        LEAVES<br>
+        <span class="data-word">DATA.</span>
+      </h2>
+
+      <div class="surv-symbol">
+        <img class="eye-img eye-img--invert" src="images/eye-surveillance.svg" alt="Surveillance eye symbol" />
+      </div>
+
+      <aside class="theme-caption surv-caption">
+        <p class="mono caption-label">CAPTION 03.C</p>
+        <p>
+          The watcher is also watched. Every click, glance and scroll
+          is recorded as evidence of presence. The eye, once a private
+          organ of perception, has become an instrument of measurement.
+        </p>
+      </aside>
+
+      <div class="theme-foot mono">
+        <span>FIG. 03</span>
+        <span>EYE TARGETED — STATE: MONITORED</span>
+        <span>III / V</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04 — FOCUS -->
+  <section class="theme theme--focus" id="focus" data-section="04">
+    <div class="focus-vignette" aria-hidden="true"></div>
+
+    <div class="theme-head mono">
+      <span>SECTION 04</span>
+      <span>FOCUS</span>
+      <span>IV.</span>
+    </div>
+
+    <div class="focus-grid">
+      <div class="focus-symbol">
+        <img class="eye-img" src="images/eye-focus.svg" alt="Focus eye symbol" />
+        <div class="focus-rings">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <h2 class="theme-title centered">
+        CLARITY<br>
+        COMES&nbsp;FROM<br>
+        <em>DIRECTION.</em>
+      </h2>
+
+      <aside class="theme-caption focus-caption">
+        <p class="mono caption-label">CAPTION 04.D</p>
+        <p>
+          Focus is an act of refusal. To attend to one thing is to
+          dismiss the rest. The disciplined eye finds clarity not in
+          accumulation, but in subtraction.
+        </p>
+      </aside>
+
+      <div class="theme-foot mono">
+        <span>FIG. 04</span>
+        <span>EYE CONCENTRIC — STATE: DIRECTED</span>
+        <span>IV / V</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05 — IMAGINATION -->
+  <section class="theme theme--imagination" id="imagination" data-section="05">
+    <div class="particles" aria-hidden="true"></div>
+
+    <div class="theme-head mono">
+      <span>SECTION 05</span>
+      <span>IMAGINATION</span>
+      <span>V.</span>
+    </div>
+
+    <div class="imagination-grid">
+      <h2 class="theme-title huge">
+        <span class="word">THE</span>
+        <span class="word">EYES</span>
+        <span class="word">CAN</span>
+        <span class="word italic">SEE.</span>
+        <br>
+        <span class="word">THE</span>
+        <span class="word">MIND</span>
+        <span class="word">CAN</span>
+        <span class="word italic">IMAGINE.</span>
+      </h2>
+
+      <div class="imag-symbol">
+        <img class="eye-img" src="images/eye-imagination.svg" alt="Imagination eye symbol" />
+        <div class="imag-rings">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <aside class="theme-caption imag-caption">
+        <p class="mono caption-label">CAPTION 05.E</p>
+        <p>
+          What the eye cannot perceive, the mind invents. Imagination
+          is the second sight — a private cinema where impossible
+          forms rehearse themselves before becoming real.
+        </p>
+      </aside>
+
+      <div class="theme-foot mono">
+        <span>FIG. 05</span>
+        <span>EYE RADIANT — STATE: PROJECTED</span>
+        <span>V / V</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOPHON / FOOTER -->
+  <footer class="colophon">
+    <div class="colo-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>THE ACT OF SEEING</span><span>◉</span>
+        <span>AWARENESS</span><span>◉</span>
+        <span>BLINDNESS</span><span>◉</span>
+        <span>SURVEILLANCE</span><span>◉</span>
+        <span>FOCUS</span><span>◉</span>
+        <span>IMAGINATION</span><span>◉</span>
+        <span>THE ACT OF SEEING</span><span>◉</span>
+        <span>AWARENESS</span><span>◉</span>
+        <span>BLINDNESS</span><span>◉</span>
+        <span>SURVEILLANCE</span><span>◉</span>
+        <span>FOCUS</span><span>◉</span>
+        <span>IMAGINATION</span><span>◉</span>
+      </div>
+    </div>
+
+    <div class="colo-grid">
+      <div class="colo-block">
+        <p class="mono colo-label">PROJECT</p>
+        <p>The Act of Seeing — a semiotic study of the eye as symbol in modern visual culture.</p>
+      </div>
+      <div class="colo-block">
+        <p class="mono colo-label">DISCIPLINE</p>
+        <p>Communication design, semiotics, exhibition graphics.</p>
+      </div>
+      <div class="colo-block">
+        <p class="mono colo-label">TYPOGRAPHY</p>
+        <p>Archivo Black, Archivo, JetBrains Mono. Set in a 12-column editorial grid.</p>
+      </div>
+      <div class="colo-block">
+        <p class="mono colo-label">EDITION</p>
+        <p>№ 01 / V. I — 2026. All figures original, set for screen.</p>
+      </div>
+    </div>
+
+    <div class="colo-bottom mono">
+      <span>END OF DOCUMENT</span>
+      <span>—</span>
+      <span>RETURN TO TOP ↑</span>
+    </div>
+  </footer>
+
+  <!-- Side index (fixed) -->
+  <nav class="side-index mono" aria-hidden="true">
+    <a href="#awareness" data-num="01"><span></span></a>
+    <a href="#blindness" data-num="02"><span></span></a>
+    <a href="#surveillance" data-num="03"><span></span></a>
+    <a href="#focus" data-num="04"><span></span></a>
+    <a href="#imagination" data-num="05"><span></span></a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
